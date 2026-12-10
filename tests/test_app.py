@@ -31,14 +31,22 @@ def test_homepage_loads(browser):
 def test_add_student(browser):
     browser.get(os.getenv("APP_URL", "http://web:5000/add"))
 
+    WebDriverWait(browser, 10).until(
+        lambda driver: driver.find_element(By.NAME, "name")
+    )
+
     browser.find_element(By.NAME, "name").send_keys("Selenium Test")
+
     browser.find_element(By.NAME, "email").send_keys(
         f"selenium-{uuid.uuid4().hex[:8]}@example.com"
     )
+
     browser.find_element(By.NAME, "department").send_keys("Computer Science")
+
     browser.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
 
     WebDriverWait(browser, 10).until(
         lambda driver: "Selenium Test" in driver.page_source
     )
+
     assert "Selenium Test" in browser.page_source
