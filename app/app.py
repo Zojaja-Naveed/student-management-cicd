@@ -1,8 +1,7 @@
 
-from flask import Flask, render_template, request, redirect, url_for, flash
-from mysql.connector import IntegrityError
-
 from database import get_db_connection, initialize_database
+from flask import Flask, flash, redirect, render_template, request, url_for
+from mysql.connector import IntegrityError
 
 app = Flask(__name__)
 app.secret_key = "student-management-secret-key"
