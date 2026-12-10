@@ -29,7 +29,7 @@ def test_homepage_loads(browser):
 
 
 def test_add_student(browser):
-    browser.get(os.getenv("APP_URL", "http://web:5000/add"))
+    browser.get(os.getenv("APP_URL", "http://web:5000").rstrip("/") + "/add")
 
     WebDriverWait(browser, 10).until(
         lambda driver: driver.find_element(By.NAME, "name")
