@@ -6,6 +6,5 @@ __pycache__
 .venv
 venv
 .env
-tests
 README.md
 
