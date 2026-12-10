@@ -58,7 +58,7 @@ pipeline {
                         --network student-management-cicd_student-network \
                         -v "$WORKSPACE/reports:/reports" \
                         ${TEST_IMAGE}:${BUILD_NUMBER} \
-                        --junitxml=/reports/report.xml
+                        pytest -v --junitxml=/reports/report.xml
                 '''
             }
             post {
