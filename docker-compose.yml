@@ -1,0 +1,47 @@
+
+services:
+  database:
+    image: mysql:8.0
+    container_name: student-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: student_db
+      MYSQL_USER: student_user
+      MYSQL_PASSWORD: student_pass
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - student-network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  web:
+    build: .
+    container_name: student-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: database
+      DB_USER: student_user
+      DB_PASSWORD: student_pass
+      DB_NAME: student_db
+      DB_PORT: 3306
+      SECRET_KEY: change-this-secret
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - student-network
+
+volumes:
+  mysql_data:
+
+networks:
+  student-network:
+    driver: bridge
